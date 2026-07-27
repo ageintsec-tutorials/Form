@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Ageint Security | Experience Wizard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Hidden target iframe for silent Google Form submission -->
+  <iframe name="hidden_iframe" id="hidden_iframe" style="display:none;" onload="if(submitted){showSuccess();}"></iframe>
+
+  <main class="wizard-container-stack">
+    <!-- 3D Stacked Paper Layer Elements Beneath Card -->
+    <div class="stack-layer stack-layer-bottom"></div>
+    <div class="stack-layer stack-layer-middle"></div>
+
+    <!-- Main Front Card -->
+    <div class="wizard-container">
+      
+      <!-- Top Minimal Progress Header -->
+      <header class="wizard-header">
+        <div class="brand-badge">
+          <span class="badge-dot"></span>
+          <span>AGEINT SECURITY</span>
+        </div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="progressFill"></div>
+        </div>
+      </header>
+
+      <form 
+        id="feedbackForm" 
+        action="https://docs.google.com/forms/d/e/1FAIpQLSd6ppZPE6ApViMT1jR7c2AR59PZ6NRawb2c8ODUL0xN3sInuA/formResponse" 
+        method="POST" 
+        target="hidden_iframe"
+      >
+
+        <!-- CARD 1: WELCOME INTRO (ONLY CARD WITH EMOJI 👋) -->
+        <section class="wizard-card active" data-step="1">
+          <div class="emoji-avatar">👋</div>
+          <h1 class="wizard-title">We're glad you're here!</h1>
+          <p class="wizard-desc">
+            Thank you for choosing Ageint Security. Your feedback takes less than 60 seconds and helps us maintain our highest standards.
+          </p>
+
+          <div class="input-field-group">
+            <label for="fullName">What is your full name? <span class="req">*</span></label>
+            <input type="text" id="fullName" name="entry.1648675392" required placeholder="e.g. Sarah Jenkins" class="clean-input">
+          </div>
+
+          <button type="button" class="btn-next" onclick="nextCard(1)">
+            <span>Let's Begin</span>
+            <!-- Chevron right SVG -->
+            <svg class="btn-chevron" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M7.5 5L12.5 10L7.5 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </section>
+
+        <!-- CARD 2: COMPANY OR RESIDENCE NAME -->
+        <section class="wizard-card" data-step="2">
+          <h2 class="wizard-title">Company or Residence Name</h2>
+          <p class="wizard-desc">Optional — let us know where your system was installed.</p>
+
+          <div class="input-field-group">
+            <input type="text" id="companyName" name="entry.1710308856" placeholder="e.g. Apex Office or Residence" class="clean-input">
+          </div>
+
+          <div class="btn-duo">
+            <button type="button" class="btn-back" onclick="prevCard(2)">
+              <!-- Chevron left SVG -->
+              <svg class="btn-chevron" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12.5 15L7.5 10L12.5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Back
+            </button>
+            <button type="button" class="btn-next" onclick="nextCard(2)">
+              Continue
+              <svg class="btn-chevron" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M7.5 5L12.5 10L7.5 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+        </section>
+
+        <!-- CARD 3: TECHNICIAN RATINGS -->
+        <section class="wizard-card" data-step="3">
+          <h2 class="wizard-title">Rate our Technician</h2>
+
+          <div class="wizard-rating-stack">
+
+            <div class="question-row">
+              <span class="q-label">Punctuality</span>
+              <div class="star-row" data-entry="entry.1907554748">
+                <button type="button" class="star-btn" data-val="1" aria-label="1 star">★</button>
+                <button type="button" class="star-btn" data-val="2" aria-label="2 stars">★</button>
+                <button type="button" class="star-btn" data-val="3" aria-label="3 stars">★</button>
+                <button type="button" class="star-btn" data-val="4" aria-label="4 stars">★</button>
+                <button type="button" class="star-btn" data-val="5" aria-label="5 stars">★</button>
+                <input type="hidden" name="entry.1907554748">
+              </div>
+              <!-- Anchors only on the first row -->
+              <div class="star-anchors"><span>Poor</span><span>Excellent</span></div>
+            </div>
+
+            <div class="question-row">
+              <span class="q-label">Professionalism</span>
+              <div class="star-row" data-entry="entry.1357156594">
+                <button type="button" class="star-btn" data-val="1" aria-label="1 star">★</button>
+                <button type="button" class="star-btn" data-val="2" aria-label="2 stars">★</button>
+                <button type="button" class="star-btn" data-val="3" aria-label="3 stars">★</button>
+                <button type="button" class="star-btn" data-val="4" aria-label="4 stars">★</button>
+                <button type="button" class="star-btn" data-val="5" aria-label="5 stars">★</button>
+                <input type="hidden" name="entry.1357156594">
+              </div>
+            </div>
+
+            <div class="question-row">
+              <span class="q-label">Technical Knowledge</span>
+              <div class="star-row" data-entry="entry.333386695">
+                <button type="button" class="star-btn" data-val="1" aria-label="1 star">★</button>
+                <button type="button" class="star-btn" data-val="2" aria-label="2 stars">★</button>
+                <button type="button" class="star-btn" data-val="3" aria-label="3 stars">★</button>
+                <button type="button" class="star-btn" data-val="4" aria-label="4 stars">★</button>
+                <button type="button" class="star-btn" data-val="5" aria-label="5 stars">★</button>
+                <input type="hidden" name="entry.333386695">
+              </div>
+            </div>
+
+            <div class="question-row">
+              <span class="q-label">Cleanliness</span>
+              <div class="star-row" data-entry="entry.1402907522">
+                <button type="button" class="star-btn" data-val="1" aria-label="1 star">★</button>
+                <button type="button" class="star-btn" data-val="2" aria-label="2 stars">★</button>
+                <button type="button" class="star-btn" data-val="3" aria-label="3 stars">★</button>
+                <button type="button" class="star-btn" data-val="4" aria-label="4 stars">★</button>
+                <button type="button" class="star-btn" data-val="5" aria-label="5 stars">★</button>
+                <input type="hidden" name="entry.1402907522">
+              </div>
+            </div>
+
+          </div>
+
+          <div class="btn-duo margin-top">
+            <button type="button" class="btn-back" onclick="prevCard(3)">
+              <svg class="btn-chevron" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12.5 15L7.5 10L12.5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Back
+            </button>
+            <button type="button" class="btn-next" onclick="nextCard(3)">
+              Next
+              <svg class="btn-chevron" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M7.5 5L12.5 10L7.5 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+        </section>
+
+        <!-- CARD 4: TRAINING & EASE OF USE -->
+        <section class="wizard-card" data-step="4">
+          <h2 class="wizard-title">System &amp; Training Usability</h2>
+          <p class="wizard-desc">How smooth was your walkthrough and training?</p>
+
+          <div class="wizard-rating-stack">
+
+            <div class="question-row">
+              <span class="q-label">Ease of System Use</span>
+              <div class="star-row" data-entry="entry.137938972">
+                <button type="button" class="star-btn" data-val="1" aria-label="1 star">★</button>
+                <button type="button" class="star-btn" data-val="2" aria-label="2 stars">★</button>
+                <button type="button" class="star-btn" data-val="3" aria-label="3 stars">★</button>
+                <button type="button" class="star-btn" data-val="4" aria-label="4 stars">★</button>
+                <button type="button" class="star-btn" data-val="5" aria-label="5 stars">★</button>
+                <input type="hidden" name="entry.137938972">
+              </div>
+              <!-- Anchors on first row of this card -->
+              <div class="star-anchors"><span>Poor</span><span>Excellent</span></div>
+            </div>
+
+            <div class="question-row">
+              <span class="q-label">Clarity of Training</span>
+              <div class="star-row" data-entry="entry.684269807">
+                <button type="button" class="star-btn" data-val="1" aria-label="1 star">★</button>
+                <button type="button" class="star-btn" data-val="2" aria-label="2 stars">★</button>
+                <button type="button" class="star-btn" data-val="3" aria-label="3 stars">★</button>
+                <button type="button" class="star-btn" data-val="4" aria-label="4 stars">★</button>
+                <button type="button" class="star-btn" data-val="5" aria-label="5 stars">★</button>
+                <input type="hidden" name="entry.684269807">
+              </div>
+            </div>
+
+          </div>
+
+          <div class="btn-duo margin-top">
+            <button type="button" class="btn-back" onclick="prevCard(4)">
+              <svg class="btn-chevron" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12.5 15L7.5 10L12.5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Back
+            </button>
+            <button type="button" class="btn-next" onclick="nextCard(4)">
+              Next
+              <svg class="btn-chevron" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M7.5 5L12.5 10L7.5 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+        </section>
+
+        <!-- CARD 5: RECOMMENDATION (NPS 1-10) -->
+        <section class="wizard-card" data-step="5">
+          <h2 class="wizard-title">Would you recommend Ageint Security?</h2>
+          <p class="wizard-desc">Tap a number — 10 being Extremely Likely.</p>
+
+          <div class="nps-box" data-entry="entry.507459089">
+            <div class="nps-grid">
+              <button type="button" class="nps-btn" data-val="1">1</button>
+              <button type="button" class="nps-btn" data-val="2">2</button>
+              <button type="button" class="nps-btn" data-val="3">3</button>
+              <button type="button" class="nps-btn" data-val="4">4</button>
+              <button type="button" class="nps-btn" data-val="5">5</button>
+              <button type="button" class="nps-btn" data-val="6">6</button>
+              <button type="button" class="nps-btn" data-val="7">7</button>
+              <button type="button" class="nps-btn" data-val="8">8</button>
+              <button type="button" class="nps-btn" data-val="9">9</button>
+              <button type="button" class="nps-btn" data-val="10">10</button>
+            </div>
+            <div class="nps-tags">
+              <span>Not Likely</span>
+              <span>Extremely Likely</span>
+            </div>
+            <input type="hidden" name="entry.507459089">
+          </div>
+
+          <div class="btn-duo margin-top">
+            <button type="button" class="btn-back" onclick="prevCard(5)">
+              <svg class="btn-chevron" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12.5 15L7.5 10L12.5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Back
+            </button>
+            <button type="button" class="btn-next" onclick="nextCard(5)">
+              Almost Done
+              <svg class="btn-chevron" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M7.5 5L12.5 10L7.5 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+        </section>
+
+        <!-- CARD 6: FINAL FEEDBACK & MANAGER CONTACT -->
+        <section class="wizard-card" data-step="6">
+          <h2 class="wizard-title">Any final thoughts for us?</h2>
+          <p class="wizard-desc">We read every note sent to management.</p>
+
+          <div class="input-field-group">
+            <textarea id="feedback" name="entry.986692347" rows="3" placeholder="How can we improve or any specific comments?" class="clean-input textarea-clean"></textarea>
+          </div>
+
+          <label class="field-title">Would you like a manager to contact you?</label>
+          <div class="manager-toggle-pair">
+            <label class="toggle-pill">
+              <input type="radio" name="entry.1671138209" value="Yes">
+              <div class="toggle-box">
+                <span>📞 Yes</span>
+              </div>
+            </label>
+            <label class="toggle-pill">
+              <input type="radio" name="entry.1671138209" value="No">
+              <div class="toggle-box">
+                <span>👍 No thanks</span>
+              </div>
+            </label>
+          </div>
+
+          <div class="btn-duo margin-top">
+            <button type="button" class="btn-back" onclick="prevCard(6)">
+              <svg class="btn-chevron" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12.5 15L7.5 10L12.5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Back
+            </button>
+            <button type="submit" class="btn-submit" id="submitBtn">
+              <span>Submit Feedback</span>
+              <svg class="btn-chevron" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M4 10H16M16 10L11 5M16 10L11 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+        </section>
+      </form>
+
+      <!-- SUCCESS SCREEN -->
+      <div class="success-wrapper" id="successScreen" style="display: none;">
+        <div class="success-icon-bounce">✨</div>
+        <h2 class="success-title">Thank You, <span id="userNameSpan">Friend</span>!</h2>
+        <p class="success-desc">Your feedback was successfully delivered to Ageint Security. We appreciate your trust!</p>
+        <button class="btn-restart" onclick="window.location.reload()">Done</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
